@@ -13,7 +13,7 @@ document.addEventListener('click', (e) => {
     
   }
     else{
-  currentAudio = new Audio('media/eminem.mp3'); // assign here
+  currentAudio = new Audio('media/wakeup.mp3'); // assign here
   currentAudio.play();
     }
 });
