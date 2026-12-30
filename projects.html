@@ -1,98 +1,104 @@
-  <!DOCTYPE html>
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Projects</title>
-  
+  <title>Projects | Codex Lab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/navbar.css">
-  
- 
+  <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
   <div class="head">
-  <header>
-    <div class="container">
-    <h1 class="website-name">Codex Lab</h1>
-    </div>
-     </header>
-   
-        <nav class="navbar">
-        
-        <div class="container">
-          <menu id="topmenu">
-            <img src="images/menuicon01.png" class="nav-icon" id="menu-icon">
-          </menu>
-          
+    <header>
+      <div class="container">
+        <h1 class="website-name">Codex Lab</h1>
+      </div>
+    </header>
+    <nav class="navbar">
+      <div class="container">
+        <menu id="topmenu">
+          <img src="images/menuicon01.png" class="nav-icon" id="menu-icon" alt="Toggle navigation">
+        </menu>
         <ul id="navbar-ul">
-          <li><a href="index.html" class="nav-link" >home</a></li>
-           <li><a href="projects.html" class="nav-link" >projects</a></li>
-           <li><a href="about.html" class="nav-link" >about</a></li>
+          <li><a href="index.html" class="nav-link">home</a></li>
+          <li><a href="projects.html" class="nav-link">projects</a></li>
+          <li><a href="about.html" class="nav-link">about</a></li>
         </ul>
-          
-        </div>
-      </nav>
+      </div>
+    </nav>
   </div>
-    
-  <main class="container body">
+
+  <main class="container body projects-page">
     <h2 id="project-h2">Projects</h2>
-  
-    <p>
-      Welcome traveller. I see you have come looking for treasures, or stumbled upon them! They lie ahead. Explore!
-    </p>
-    <hr>
-    <section class="card">
-      <img alt="image of a terminal emulator" src="images/bg08.jpg">
-        <h3 class="card-title">Command Line</h3>
-      <p class="card-text">
-        A online web terminal emulator built with pure javascript.
-      </p>
-      <a href="cmd.html" class="card-but">view project</a>
-    </section>
-    
-     <section class="card">
-       <img src="images/bg03.jpg">
-      <h3 class="card-title">Digital Systems</h3>
-      <p class="card-text">
-        Exploring digital systems through coding. Welcome to the world of agile emulation
-      </p>
-      <a class="card-but">view project</a>
-    </section>
-  
-     <section class="card">
-      <img alt="" src="images/.jpg">
-        <h3 class="card-title">New year</h3>
-      <p class="card-text">
-        A happy new year design done with CSS/JS
-      </p>
-      <a href="new.html" class="card-but">view project</a>
-    </section>
-    
-    <section class="card">
-      <img alt="" src="images/.jpg">
-        <h3 class="card-title">Todo</h3>
-      <p class="card-text">
-        Presenting to you the infamous TODO project, coupled with notes feature. 
-      </p>
-      <a href="todo.html" class="card-but">view project</a>
+    <p class="projects-intro">Welcome traveller. I see you have come looking for treasures, or stumbled upon them! They lie ahead. Explore!</p>
+
+    <section class="projects-grid" aria-label="Projects">
+      <article class="project-card">
+        <img src="images/bg08.jpg" alt="Command line terminal preview">
+        <div class="project-card-content">
+          <h3 class="card-title">Command Line</h3>
+          <p class="card-text">A web-based terminal emulator built with JavaScript.</p>
+          <a href="cmd.html" class="card-but">view project</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images/project-placeholder.svg" alt="CSS art project placeholder">
+        <div class="project-card-content">
+          <h3 class="card-title">CSS Art</h3>
+          <p class="card-text">An animated face illustration created with inline SVG and CSS.</p>
+          <a href="art.html" class="card-but">view project</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images/project-placeholder.svg" alt="New Year design project placeholder">
+        <div class="project-card-content">
+          <h3 class="card-title">New Year</h3>
+          <p class="card-text">A festive New Year scene built with CSS and JavaScript.</p>
+          <a href="new.html" class="card-but">view project</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images/project-placeholder.svg" alt="Todo and notes project placeholder">
+        <div class="project-card-content">
+          <h3 class="card-title">Todo &amp; Notes</h3>
+          <p class="card-text">A task manager and private note-taking interface.</p>
+          <a href="todo.html" class="card-but">view project</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images/project-placeholder.svg" alt="Piano game project placeholder">
+        <div class="project-card-content">
+          <h3 class="card-title">Piano Game</h3>
+          <p class="card-text">A keyboard-lane game with falling notes and a score display.</p>
+          <a href="piano.html" class="card-but">view project</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images/project-placeholder.svg" alt="Pastel Studio project placeholder">
+        <div class="project-card-content">
+          <h3 class="card-title">Pastel Studio</h3>
+          <p class="card-text">Turn a local picture into a chalk pastel-style painting in the browser.</p>
+          <a href="pastel.html" class="card-but">view project</a>
+        </div>
+      </article>
     </section>
   </main>
-  
+
   <footer>
     <div class="container">
-    <p>Copyright &copy; <span id="year"></span> @granzularcodex</p>
+      <p>Copyright &copy; <span id="year"></span> @granzularcodex</p>
     </div>
   </footer>
+
+  <script>
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+  <script src="js/navbar.js"></script>
 </body>
-<script type="text/javascript">
-let date = new Date();
-document.querySelector("#year").innerHTML = date.getFullYear();
-</script>
-
-<script type="application/javascript" src="js/navbar.js"></script>
-
-  
 </html>
- 
