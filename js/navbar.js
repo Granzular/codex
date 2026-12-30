@@ -20,18 +20,21 @@ function registerNavbar() {
 
     const nav_toggle = document.querySelector("#nav-toggle");
     const nav_icon = document.querySelector(".nav-icon");
+    const nav_control = nav_toggle || nav_icon;
     const navbar_ul = document.querySelector("#navbar-ul");
 
-    if (!nav_toggle || !nav_icon || !navbar_ul) return;
+    if (!nav_control || !nav_icon || !navbar_ul) return;
 
     function setNavbarOpen(open) {
         navbar_ul.style.display = open ? "block" : "none";
-        nav_toggle.setAttribute("aria-expanded", String(open));
-        nav_toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        if (nav_toggle) {
+            nav_toggle.setAttribute("aria-expanded", String(open));
+            nav_toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        }
         nav_icon.src = open ? "images/close.png" : "images/menuicon01.png";
     }
 
-    nav_toggle.addEventListener("click", () => {
+    nav_control.addEventListener("click", () => {
         setNavbarOpen(navbar_ul.style.display !== "block");
     });
 
@@ -42,8 +45,10 @@ function registerNavbar() {
     window.addEventListener("resize", () => {
         if (window.innerWidth > 786) {
             navbar_ul.style.display = "";
-            nav_toggle.setAttribute("aria-expanded", "false");
-            nav_toggle.setAttribute("aria-label", "Open navigation");
+            if (nav_toggle) {
+                nav_toggle.setAttribute("aria-expanded", "false");
+                nav_toggle.setAttribute("aria-label", "Open navigation");
+            }
             nav_icon.src = "images/menuicon01.png";
         }
     });
