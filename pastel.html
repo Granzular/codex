@@ -3,33 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pastel Studio</title>
-<meta name="claude:search" content="Pastel Studio turns an uploaded picture into a chalk pastel painting in the browser. Choose an image, watch it being painted stroke by stroke, then download the result. Also a photo-to-painting or pastel filter tool.">
+<title>Image Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3eee4;--ink:#2b241f;--card:#e6ddcd;--accent:#a5482a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a1f;--ink:#eee7da;--card:#252a32;--accent:#d9734f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171a1f;--ink:#eee7da;--card:#252a32;--accent:#d9734f;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px Arial,Helvetica,sans-serif;text-align:center}
-main{max-width:720px;margin:auto;padding:16px}
-h1{font-size:1.5rem}
-label,button{display:inline-block;margin:6px;padding:12px 20px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
-button:disabled{opacity:.4}
-input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-input:focus-visible+label{outline:3px solid var(--ink)}
-canvas{max-width:100%;max-height:70vh;margin-top:12px;background:var(--card)}
-p{min-height:1.3em}
-label.size{background:none;color:var(--ink);padding:0;cursor:default}
-#size{vertical-align:middle;accent-color:var(--accent)}
+:root {
+  --bg: #f1eee7;
+  --surface: #fbfaf7;
+  --surface-raised: #fffefa;
+  --ink: #292820;
+  --muted: #817d72;
+  --line: #e5e0d6;
+  --accent: #a65338;
+  --accent-deep: #85412d;
+  --paper: #e9dfce;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171916;
+    --surface: #20231f;
+    --surface-raised: #292d27;
+    --ink: #eee9dd;
+    --muted: #aaa596;
+    --line: #3a3d35;
+    --accent: #d17b5c;
+    --accent-deep: #e08b6d;
+    --paper: #d9cdb9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171916;
+  --surface: #20231f;
+  --surface-raised: #292d27;
+  --ink: #eee9dd;
+  --muted: #aaa596;
+  --line: #3a3d35;
+  --accent: #d17b5c;
+  --accent-deep: #e08b6d;
+  --paper: #d9cdb9;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 22px 44px;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(190, 159, 119, .15), transparent 54%),
+    var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+main.studio {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: clamp(34px, 6vw, 68px) 0 0;
+}
+.studio-header {
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin: 0 0 24px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(43, 36, 25, .045);
+}
+.brand-lockup { display: flex; align-items: center; gap: 0; }
+h1 {
+  margin: 0;
+  font-family: "Bodoni Moda", "Didot", "Iowan Old Style", serif;
+  font-size: clamp(2.35rem, 5vw, 3.2rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+.workspace {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: 0 22px 60px rgba(43, 36, 25, .075), 0 2px 8px rgba(43, 36, 25, .035);
+}
+.toolbar {
+  display: flex;
+  min-height: 83px;
+  align-items: center;
+  gap: 22px;
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.upload-control { position: relative; flex: 0 0 auto; }
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.upload-trigger, button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fffaf4;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .005em;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.upload-trigger:hover, button:not(:disabled):hover {
+  background: var(--accent-deep);
+  box-shadow: 0 5px 14px rgba(133, 65, 45, .16);
+  transform: translateY(-1px);
+}
+.upload-trigger svg, button svg { width: 16px; height: 16px; }
+input:focus-visible + .upload-trigger, button:focus-visible, #size:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  outline-offset: 3px;
+}
+button:disabled {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: .72;
+}
+.stroke-control {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+label.size {
+  display: flex;
+  width: min(100%, 310px);
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  cursor: default;
+}
+#size {
+  width: 100%;
+  min-width: 55px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#size { appearance: none; height: 4px; border-radius: 99px; background: var(--line); }
+#size::-webkit-slider-thumb {
+  width: 14px; height: 14px; appearance: none; border: 3px solid var(--surface);
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); cursor: grab;
+}
+#size::-moz-range-thumb {
+  width: 9px; height: 9px; border: 3px solid var(--surface);
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); cursor: grab;
+}
+#save { flex: 0 0 auto; }
+.canvas-area { padding: 20px; background: var(--surface); }
+.canvas-frame {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(12px, 2.4vw, 24px);
+  border: 1px solid #ded5c6;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(94, 76, 53, .075) .7px, transparent .8px) 0 0 / 12px 12px,
+    #eee8dc;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  margin: 0;
+  background: var(--paper);
+  box-shadow: 0 8px 26px rgba(52, 43, 30, .13), 0 1px 3px rgba(52, 43, 30, .12);
+}
+.status-bar {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+.status-bar p {
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+}
+.studio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .015em;
+}
+.studio-footer a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.studio-footer a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 0 13px 28px; }
+  main.studio { padding-top: 34px; }
+  .studio-header { min-height: 88px; padding: 17px 18px; margin-bottom: 18px; }
+  .brand-lockup { gap: 0; }
+  h1 { font-size: 2.15rem; }
+  .workspace { border-radius: 15px; }
+  .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 15px 12px; padding: 15px; }
+  .upload-trigger, button { min-height: 42px; padding: 0 13px; }
+  .stroke-control { grid-column: 1 / -1; grid-row: 2; justify-content: stretch; padding: 3px 2px 1px; }
+  label.size { width: 100%; max-width: none; }
+  #save { justify-self: end; }
+  .canvas-area { padding: 12px; }
+  .canvas-heading { margin: 0 2px 10px; }
+  .canvas-frame { min-height: 210px; padding: 10px; border-radius: 8px; }
+  canvas { max-height: 58vh; }
+  .status-bar { min-height: 49px; padding: 9px 14px; }
+}
+@media (max-width: 360px) {
+  .toolbar { grid-template-columns: 1fr; }
+  .upload-control, #save { width: 100%; }
+  #save { justify-self: stretch; }
+  .stroke-control { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Pastel Studio</h1>
-<input type="file" id="file" accept="image/*"><label for="file">Choose image</label>
-<button id="save" disabled>Download painting</button>
-<div><label class="size" for="size">Stroke size: fine <input type="range" id="size" min="1" max="3" value="2"> chunky</label></div>
-<p id="status">Your picture stays on your device.</p>
-<canvas id="c" width="600" height="400"></canvas>
+<main class="studio">
+  <header class="studio-header">
+    <div class="brand-lockup">
+      <h1>Image Lab</h1>
+    </div>
+  </header>
+
+  <section class="workspace" aria-label="Pastel painting workspace">
+    <div class="toolbar">
+      <div class="upload-control">
+        <input type="file" id="file" accept="image/*">
+        <label class="upload-trigger" for="file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+          </svg>
+          Choose image
+        </label>
+      </div>
+      <div class="stroke-control">
+        <label class="size" for="size">
+          <span>FINE</span>
+          <input type="range" id="size" min="1" max="3" value="2">
+          <span>CHUNKY</span>
+        </label>
+      </div>
+      <button id="save" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/>
+        </svg>
+        Download painting
+      </button>
+    </div>
+
+    <div class="canvas-area">
+      <div class="canvas-frame">
+        <canvas id="c" width="600" height="400"></canvas>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <p id="status">Your picture stays on your device.</p>
+    </div>
+  </section>
+
+  <footer class="studio-footer">
+    <span>codexlab@Granzular</span>
+    <a href="https://github.com/Granzular" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d',{willReadFrequently:true});
