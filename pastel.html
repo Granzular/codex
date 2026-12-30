@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Image Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f1eee7;
@@ -66,15 +69,19 @@ main.studio {
 }
 .studio-header {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0 0 30px;
+  min-height: 112px;
+  align-items: center;
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin: 0 0 24px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(43, 36, 25, .045);
 }
 .brand-lockup { display: flex; align-items: center; gap: 0; }
 h1 {
   margin: 0;
-  font-family: "Bodoni 72", "Didot", "Iowan Old Style", "Palatino Linotype", serif;
+  font-family: "Bodoni Moda", "Didot", "Iowan Old Style", serif;
   font-size: clamp(2.35rem, 5vw, 3.2rem);
   font-weight: 500;
   font-style: italic;
@@ -222,11 +229,27 @@ canvas {
   font-size: 11px;
   text-align: left;
 }
+.studio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .015em;
+}
+.studio-footer a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.studio-footer a:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   body { padding: 0 13px 28px; }
   main.studio { padding-top: 34px; }
-  .studio-header { align-items: flex-start; margin-bottom: 22px; }
-  .brand-lockup { gap: 11px; }
+  .studio-header { min-height: 88px; padding: 17px 18px; margin-bottom: 18px; }
+  .brand-lockup { gap: 0; }
   h1 { font-size: 2.15rem; }
   .workspace { border-radius: 15px; }
   .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 15px 12px; padding: 15px; }
@@ -296,6 +319,10 @@ canvas {
     </div>
   </section>
 
+  <footer class="studio-footer">
+    <span>codexlab@Granzular</span>
+    <a href="https://github.com/Granzular" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d',{willReadFrequently:true});
