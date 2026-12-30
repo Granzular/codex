@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pastel Studio</title>
-<meta name="claude:search" content="Pastel Studio turns an uploaded picture into a chalk pastel painting in the browser. Choose an image, watch it being painted stroke by stroke, then download the result. Also a photo-to-painting or pastel filter tool.">
+<title>Image Lab</title>
 <style>
 :root {
   --bg: #f1eee7;
@@ -72,28 +71,7 @@ main.studio {
   gap: 24px;
   margin: 0 0 30px;
 }
-.brand-lockup { display: flex; align-items: center; gap: 14px; }
-.brand-mark {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 4px 14px rgba(47, 39, 27, .045);
-}
-.brand-mark svg { width: 22px; height: 22px; }
-.eyebrow {
-  margin: 0 0 4px;
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: .19em;
-  text-transform: uppercase;
-}
+.brand-lockup { display: flex; align-items: center; gap: 0; }
 h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -101,14 +79,6 @@ h1 {
   font-weight: 500;
   letter-spacing: -.055em;
   line-height: 1.04;
-}
-.header-note {
-  max-width: 245px;
-  margin: 0 0 3px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
-  text-align: right;
 }
 .workspace {
   overflow: hidden;
@@ -212,19 +182,6 @@ label.size {
 }
 #save { flex: 0 0 auto; }
 .canvas-area { padding: 20px; background: var(--surface); }
-.canvas-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 2px 13px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.canvas-heading span:last-child { font-weight: 550; letter-spacing: .08em; }
 .canvas-frame {
   display: grid;
   min-height: 280px;
@@ -256,14 +213,6 @@ canvas {
   border-top: 1px solid var(--line);
   background: var(--surface-raised);
 }
-.status-indicator {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #8a9b76;
-  box-shadow: 0 0 0 3px rgba(138, 155, 118, .13);
-}
 .status-bar p {
   min-height: 0;
   flex: 1;
@@ -272,28 +221,12 @@ canvas {
   font-size: 11px;
   text-align: left;
 }
-.privacy-note {
-  color: var(--muted);
-  font-size: 10px;
-  white-space: nowrap;
-}
-.studio-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 17px 3px 0;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: .025em;
-}
 @media (max-width: 640px) {
   body { padding: 0 13px 28px; }
   main.studio { padding-top: 34px; }
   .studio-header { align-items: flex-start; margin-bottom: 22px; }
   .brand-lockup { gap: 11px; }
-  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
   h1 { font-size: 2.15rem; }
-  .header-note { display: none; }
   .workspace { border-radius: 15px; }
   .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 15px 12px; padding: 15px; }
   .upload-trigger, button { min-height: 42px; padding: 0 13px; }
@@ -305,8 +238,6 @@ canvas {
   .canvas-frame { min-height: 210px; padding: 10px; border-radius: 8px; }
   canvas { max-height: 58vh; }
   .status-bar { min-height: 49px; padding: 9px 14px; }
-  .privacy-note { display: none; }
-  .studio-footer { padding-top: 14px; font-size: 9px; }
 }
 @media (max-width: 360px) {
   .toolbar { grid-template-columns: 1fr; }
@@ -323,18 +254,8 @@ canvas {
 <main class="studio">
   <header class="studio-header">
     <div class="brand-lockup">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 17.5 15.7 5.8a2.1 2.1 0 0 1 3 3L7 20.5l-4 1 1-4Z"/>
-          <path d="m13.8 7.7 3 3M5.2 16.3l3 3"/>
-        </svg>
-      </div>
-      <div>
-        <p class="eyebrow">A small digital atelier</p>
-        <h1>Pastel Studio</h1>
-      </div>
+      <h1>Image Lab</h1>
     </div>
-    <p class="header-note">Turn a photograph into a hand-worked pastel study, right in your browser.</p>
   </header>
 
   <section class="workspace" aria-label="Pastel painting workspace">
@@ -364,26 +285,16 @@ canvas {
     </div>
 
     <div class="canvas-area">
-      <div class="canvas-heading">
-        <span>Canvas</span>
-        <span>PASTEL ON PAPER</span>
-      </div>
       <div class="canvas-frame">
         <canvas id="c" width="600" height="400"></canvas>
       </div>
     </div>
 
     <div class="status-bar">
-      <span class="status-indicator" aria-hidden="true"></span>
       <p id="status">Your picture stays on your device.</p>
-      <span class="privacy-note">PRIVATE BY DESIGN · LOCAL PROCESSING</span>
     </div>
   </section>
 
-  <footer class="studio-footer">
-    <span>PASTEL STUDIO</span>
-    <span>Made for the joy of making</span>
-  </footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d',{willReadFrequently:true});
